@@ -12,7 +12,6 @@
     totalSlides: 5,
     soundEnabled: true,
     isPresentationMode: false,
-    defaultAvatarSrc: 'assets/avatar.png',
     currentLang: localStorage.getItem('miya_portfolio_lang') || 'th',
     currentTheme: localStorage.getItem('miya_portfolio_theme') || 'light',
   };
@@ -39,14 +38,6 @@
   const mobileLangBtn = document.getElementById('mobileLangBtn');
   const themeToggle = document.getElementById('themeToggle');
   const mobileThemeBtn = document.getElementById('mobileThemeBtn');
-
-  // Avatar Elements
-  const avatarImage = document.getElementById('avatarImage');
-  const avatarRing = document.querySelector('.avatar-ring');
-  const avatarUploadBtn = document.getElementById('avatarUploadBtn');
-  const avatarFileInput = document.getElementById('avatarFileInput');
-  const avatarActionsBar = document.getElementById('avatarActionsBar');
-  const resetAvatarBtn = document.getElementById('resetAvatarBtn');
 
   // Contact & Toast Elements
   const copyEmailBtn = document.getElementById('copyEmailBtn');
@@ -217,77 +208,6 @@
         goToSlide(state.totalSlides - 1);
       }
     });
-  }
-
-  // =========================================================================
-  // Editable Profile Avatar (File Upload + LocalStorage Persistence)
-  // =========================================================================
-  const STORAGE_KEY_AVATAR = 'miya_portfolio_avatar_custom';
-
-  function initAvatarSystem() {
-    // Check if custom avatar exists in localStorage
-    const savedAvatar = localStorage.getItem(STORAGE_KEY_AVATAR);
-    if (savedAvatar) {
-      avatarImage.src = savedAvatar;
-      if (avatarActionsBar) avatarActionsBar.style.display = 'flex';
-    }
-
-    // Trigger upload from ring click or badge click
-    function openFilePicker() {
-      if (avatarFileInput) avatarFileInput.click();
-    }
-
-    if (avatarRing) {
-      avatarRing.addEventListener('click', openFilePicker);
-    }
-    if (avatarUploadBtn) {
-      avatarUploadBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        openFilePicker();
-      });
-    }
-
-    // Handle file selection
-    if (avatarFileInput) {
-      avatarFileInput.addEventListener('change', (e) => {
-        const file = e.target.files && e.target.files[0];
-        if (!file) return;
-
-        // Verify image type
-        if (!file.type.startsWith('image/')) {
-          showToast('กรุณาเลือกไฟล์รูปภาพที่ถูกต้องค่ะ (JPG, PNG, GIF, WebP)');
-          return;
-        }
-
-        const reader = new FileReader();
-        reader.onload = function (event) {
-          const result = event.target.result;
-          avatarImage.src = result;
-          try {
-            localStorage.setItem(STORAGE_KEY_AVATAR, result);
-          } catch (storageError) {
-            console.warn('LocalStorage quota limit reached, previewing without caching:', storageError);
-          }
-
-          if (avatarActionsBar) avatarActionsBar.style.display = 'flex';
-          showToast('✨ เปลี่ยนรูปโปรไฟล์เรียบร้อยแล้วค่ะ!');
-          playSoftChime('success');
-        };
-        reader.readAsDataURL(file);
-      });
-    }
-
-    // Handle Reset Avatar
-    if (resetAvatarBtn) {
-      resetAvatarBtn.addEventListener('click', () => {
-        avatarImage.src = state.defaultAvatarSrc;
-        localStorage.removeItem(STORAGE_KEY_AVATAR);
-        if (avatarActionsBar) avatarActionsBar.style.display = 'none';
-        if (avatarFileInput) avatarFileInput.value = '';
-        showToast('คืนค่ารูปโปรไฟล์เริ่มต้นแล้ว ✨');
-        playSoftChime('bubble');
-      });
-    }
   }
 
   // =========================================================================
@@ -628,7 +548,6 @@
 
     setupScrollObserver();
     setupKeyboardControls();
-    initAvatarSystem();
     setupContactActions();
     setupHeaderControls();
     setupNavigationEvents();

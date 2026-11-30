@@ -25,7 +25,7 @@ try {
 
         $rawUrl = $request.Url.LocalPath
         if ($rawUrl -eq "/" -or [string]::IsNullOrWhiteSpace($rawUrl)) {
-            $rawUrl = "/index.html"
+            $rawUrl = "/ruangkhaw69049156.html"
         }
         $relPath = $rawUrl.TrimStart("/").Replace("/", [IO.Path]::DirectorySeparatorChar)
         $fullFilePath = [IO.Path]::Combine($path, $relPath)
@@ -37,13 +37,15 @@ try {
             $bytes = [IO.File]::ReadAllBytes($fullFilePath)
             $response.ContentLength64 = $bytes.Length
             $response.OutputStream.Write($bytes, 0, $bytes.Length)
-        } else {
+        }
+        else {
             $response.StatusCode = 404
             $msg = [System.Text.Encoding]::UTF8.GetBytes("404 Not Found")
             $response.OutputStream.Write($msg, 0, $msg.Length)
         }
         $response.Close()
     }
-} finally {
+}
+finally {
     $listener.Stop()
 }

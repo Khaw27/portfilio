@@ -939,7 +939,7 @@ body {
   100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(72, 187, 54, 0); }
 }
 
-/* Avatar Container with Upload Interaction */
+/* Avatar Container */
 .avatar-container {
   position: relative;
   width: 210px;
@@ -956,7 +956,6 @@ body {
   box-shadow: 0 12px 30px rgba(184, 146, 255, 0.3);
   position: relative;
   overflow: hidden;
-  cursor: pointer;
   transition: var(--transition-smooth);
 }
 
@@ -973,85 +972,6 @@ body {
   border-radius: 32px;
   background: var(--white-pure);
   display: block;
-}
-
-.avatar-overlay {
-  position: absolute;
-  inset: 6px;
-  border-radius: 32px;
-  background: rgba(42, 35, 61, 0.65);
-  backdrop-filter: blur(3px);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  color: var(--white-pure);
-  font-size: 0.8rem;
-  font-weight: 600;
-  opacity: 0;
-  transition: var(--transition-fast);
-}
-
-.avatar-overlay svg {
-  width: 24px;
-  height: 24px;
-}
-
-.avatar-ring:hover .avatar-overlay {
-  opacity: 1;
-}
-
-.avatar-edit-badge {
-  position: absolute;
-  bottom: 4px;
-  right: 4px;
-  width: 40px;
-  height: 40px;
-  border-radius: 14px;
-  background: linear-gradient(135deg, var(--lavender), var(--pink));
-  color: var(--white-pure);
-  border: 3px solid var(--white-pure);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  box-shadow: var(--shadow-pill);
-  transition: var(--transition-smooth);
-  z-index: 10;
-}
-
-.avatar-edit-badge svg {
-  width: 18px;
-  height: 18px;
-}
-
-.avatar-edit-badge:hover {
-  transform: scale(1.15) rotate(10deg);
-}
-
-.avatar-actions-bar {
-  margin-bottom: 14px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  font-size: 0.78rem;
-}
-
-.avatar-custom-label {
-  color: var(--text-lavender);
-  font-weight: 500;
-}
-
-.btn-text-reset {
-  background: none;
-  border: none;
-  color: #D3455B;
-  text-decoration: underline;
-  cursor: pointer;
-  font-size: 0.78rem;
-  font-family: inherit;
 }
 
 .profile-card-footer {
@@ -2293,16 +2213,8 @@ a.contact-value:hover {
   .avatar-ring {
     border-radius: 30px;
   }
-  .avatar-img,
-  .avatar-overlay {
+  .avatar-img {
     border-radius: 25px;
-  }
-  .avatar-edit-badge {
-    bottom: 2px;
-    right: 2px;
-    width: 36px;
-    height: 36px;
-    border-radius: 12px;
   }
   .hero-name {
     font-size: 1.85rem;

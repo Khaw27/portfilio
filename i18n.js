@@ -21,9 +21,6 @@ window.portfolioTranslations = {
     // Slide 1 Hero & Profile
     "hero.badge": "✨ SPU ICT Student",
     "hero.status": "Ready to Create",
-    "hero.avatar_overlay": "คลิกเปลี่ยนรูปภาพ",
-    "hero.custom_avatar": "🌸 ใช้รูปภาพที่คุณอัปโหลด",
-    "hero.reset_avatar": "คืนค่ารูปเริ่มต้น",
     "hero.stat_edu": "ป.ตรี ICT",
     "hero.stat_focus": "Dev & Media",
     "hero.stat_loc": "SPU Bangkok",
@@ -148,9 +145,6 @@ window.portfolioTranslations = {
     // Slide 1 Hero & Profile
     "hero.badge": "✨ SPU ICT Student",
     "hero.status": "Ready to Create",
-    "hero.avatar_overlay": "Click to Change Photo",
-    "hero.custom_avatar": "🌸 Using your custom uploaded photo",
-    "hero.reset_avatar": "Reset to Default",
     "hero.stat_edu": "B.Sc. ICT",
     "hero.stat_focus": "Dev & Media",
     "hero.stat_loc": "SPU Bangkok",
