@@ -71,4 +71,4 @@
 ---
 
 ## 🚀 วิธีเปิดใช้งาน
-ดับเบิลคลิกเปิดไฟล์ `ruangkhaw69049156.html` บนเว็บเบราว์เซอร์ใดก็ได้ (Google Chrome, Microsoft Edge, Safari, Firefox) โดยไม่ต้องติดตั้งโปรแกรมเสริมใดๆ
+ดับเบิลคลิกเปิดไฟล์ `index.html` บนเว็บเบราว์เซอร์ใดก็ได้ (Google Chrome, Microsoft Edge, Safari, Firefox) โดยไม่ต้องติดตั้งโปรแกรมเสริมใดๆ

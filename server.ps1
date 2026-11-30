@@ -25,7 +25,7 @@ try {
 
         $rawUrl = $request.Url.LocalPath
         if ($rawUrl -eq "/" -or [string]::IsNullOrWhiteSpace($rawUrl)) {
-            $rawUrl = "/ruangkhaw69049156.html"
+            $rawUrl = "/index.html"
         }
         $relPath = $rawUrl.TrimStart("/").Replace("/", [IO.Path]::DirectorySeparatorChar)
         $fullFilePath = [IO.Path]::Combine($path, $relPath)
